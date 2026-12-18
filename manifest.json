@@ -1,24 +1,40 @@
 {
-  "manifest_version": 3,
-  "name": "Itachi YouTube Theme",
+  "manifest_version": 2,
+  "name": "Itachi YouTube Theme (Floorp)",
   "version": "1.0.7",
   "description": "Restyles YouTube with an Itachi Uchiha x early-2000s web aesthetic. Sharingan red, embers, and a dark Uchiha vibe.",
-  "permissions": ["storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "itachi-youtube@floorp.theme",
+      "strict_min_version": "91.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
   "content_scripts": [
     {
-      "matches": ["*://*.youtube.com/*"],
-      "js": ["content.js"],
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
       "run_at": "document_idle"
     }
   ],
   "web_accessible_resources": [
-    {
-      "resources": ["theme.css", "keyart.jpg"],
-      "matches": ["*://*.youtube.com/*"]
-    }
+    "theme.css",
+    "keyart.jpg"
   ],
-  "action": {
+  "browser_action": {
     "default_popup": "popup.html",
+    "default_title": "Itachi YouTube Theme toggle",
     "default_icon": {
       "128": "icon128.png"
     }

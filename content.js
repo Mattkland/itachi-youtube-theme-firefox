@@ -7,6 +7,14 @@
 (() => {
   'use strict';
 
+  // Firefox (Gecko) shim: map chrome.* -> browser.*
+  if (typeof browser === 'undefined' && typeof chrome !== 'undefined') {
+    // Chrome/Opera: already have chrome, do nothing
+  } else if (typeof chrome === 'undefined') {
+    // Firefox: alias browser as chrome
+    const chrome = browser;
+  }
+
   const KEY = 'psw_enabled';
   const DIM_KEY = 'psw_ambient_dim';
   const LINK_ID = 'psw-theme-link';
